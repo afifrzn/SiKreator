@@ -121,10 +121,10 @@ The following are configuration categories. Variable names should match the name
 
 | Variable / Secret | Purpose | Handling |
 | --- | --- | --- |
-| `REGISTRY_URL` | Private container registry endpoint | Visible |
-| `REGISTRY_USER` | Registry authentication username | Masked where supported |
+| `REGISTRY_URL` | Private container registry endpoint | Masked |
+| `REGISTRY_USER` | Registry authentication username | Masked |
 | `REGISTRY_PASSWORD` | Registry authentication password | Masked and protected |
-| `DEFECTDOJO_URL` | DefectDojo instance URL | Visible |
+| `DEFECTDOJO_URL` | DefectDojo instance URL | Masked |
 | `DEFECTDOJO_TOKEN` | DefectDojo API authentication token | Masked and protected |
 | `DEFECTDOJO_PRODUCT_ID` | ID of the designated DefectDojo Asset | Visible |
 
