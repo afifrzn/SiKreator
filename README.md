@@ -2,7 +2,28 @@
 
 Dokumen ini berisi prasyarat untuk menjalankan pipeline CI/CD, melakukan pemeriksaan keamanan aplikasi SiKreator, dan melakukan deployment ke Kubernetes. Dokumen ini hanya mencantumkan kebutuhan awal dan tidak berisi instruksi pengerjaan.
 
-## 1. Application Overview
+## 1. Initial Instructions
+
+Sebelum memulai proses deployment, lakukan persiapan repository berikut:
+
+1. Buat project baru di GitLab dengan nama `SiKreator-Username` (ganti `Username` dengan username masing-masing).
+2. Saat membuat project, **uncheck** opsi `Initialize repository with a README.md`.
+3. Clone repository SiKreator ke lingkungan kerja lokal.
+4. Hapus remote `origin` bawaan repository SiKreator:
+
+   ```bash
+   git remote remove origin
+   ```
+
+5. Tambahkan remote `origin` yang mengarah ke project GitLab yang sudah dibuat:
+
+   ```bash
+   git remote add origin <URL_PROJECT_GITLAB>
+   ```
+
+6. Ketentuan dan konfigurasi selanjutnya dapat dilihat pada README.md yang tersedia di repository.
+
+## 2. Application Overview
 
 SiKreator merupakan aplikasi berbasis web dengan komponen utama berikut:
 
@@ -15,7 +36,7 @@ SiKreator merupakan aplikasi berbasis web dengan komponen utama berikut:
 
 Deployment target: Kubernetes cluster.
 
-## 2. Required Accounts and Access
+## 3. Required Accounts and Access
 
 | Service | Requirement |
 | --- | --- |
@@ -26,7 +47,7 @@ Deployment target: Kubernetes cluster.
 | DefectDojo | Instance URL, API token, and access to the designated Organization and Asset |
 | Kubernetes | Access to the target cluster and deployment namespace |
 
-## 3. Development and Build Requirements
+## 4. Development and Build Requirements
 
 | Requirement | Purpose |
 | --- | --- |
@@ -40,7 +61,7 @@ Deployment target: Kubernetes cluster.
 
 The frontend and backend must have their dependency manifests and lockfiles available in the repository. Required build and test scripts must also be defined in the relevant `package.json` files.
 
-## 4. CI/CD Runner Requirements
+## 5. CI/CD Runner Requirements
 
 | Runner | Required Capability | Intended Workloads |
 | --- | --- | --- |
@@ -49,12 +70,12 @@ The frontend and backend must have their dependency manifests and lockfiles avai
 
 Both runners must be registered with the GitLab project or group and available to the pipeline. Runner tags must be configured consistently with the jobs that use them.
 
-## 5. Security Testing Requirements
+## 6. Security Testing Requirements
 
 | Tool / Service | Purpose | Required Output |
 | --- | --- | --- |
 | SAST scanner (e.g. Semgrep) | Static Application Security Testing against application source code | Machine-readable SAST report |
-| SBOM generator (e.g. Trivy with CycloneDX) | Software Bill of Materials generation | SBOM file in a supported format |
+| SBOM generator (e.g. Syft) | Software Bill of Materials generation | SBOM file in a supported format |
 | Trivy | Container image vulnerability scanning before the image is pushed to the registry | Machine-readable vulnerability scan report |
 | OWASP ZAP | Dynamic Application Security Testing against the application deployed in Kubernetes | Machine-readable DAST report |
 | DefectDojo | Centralized storage of SAST and DAST findings | Imported scan results associated with the designated Asset |
@@ -62,7 +83,7 @@ Both runners must be registered with the GitLab project or group and available t
 
 SAST, Trivy, and DAST reports, along with the SBOM, must be retained as GitLab CI/CD artifacts and made available to the relevant downstream jobs.
 
-## 6. Kubernetes Environment Requirements
+## 7. Kubernetes Environment Requirements
 
 | Requirement | Description |
 | --- | --- |
@@ -79,7 +100,7 @@ SAST, Trivy, and DAST reports, along with the SBOM, must be retained as GitLab C
 
 The DAST scanner must be able to reach the candidate application deployed in the cluster. The scan target must be the running Kubernetes deployment, not a local development server.
 
-## 7. Application Runtime Configuration
+## 8. Application Runtime Configuration
 
 The following configuration categories must be available to the application at runtime. Exact variable names and values must follow the application's configuration and deployment manifests.
 
@@ -90,12 +111,11 @@ The following configuration categories must be available to the application at r
 | Database host, port, name, and credentials | Connection details for MySQL/MariaDB |
 | Session configuration | Session secret and cookie-related settings where applicable |
 | External integration credentials | API keys, OAuth credentials, and other integration secrets required by enabled features |
-| n8n endpoint and credentials | n8n integration configuration when workflows are used by the deployed application |
 | Application environment | Production runtime mode and other required application settings |
 
 Sensitive values must be stored in GitLab CI/CD variables and/or Kubernetes Secrets. They must not be committed to the repository or embedded in container images.
 
-## 8. GitLab CI/CD Variables and Secrets
+## 9. GitLab CI/CD Variables and Secrets
 
 The following are configuration categories. Variable names should match the names referenced by the pipeline configuration.
 
@@ -111,7 +131,7 @@ The following are configuration categories. Variable names should match the name
 
 Do not place actual credentials, tokens, private keys, or passwords in this README or in the source repository.
 
-## 9. DefectDojo Requirements
+## 10. DefectDojo Requirements
 
 | Requirement | Description |
 | --- | --- |
@@ -124,7 +144,7 @@ Do not place actual credentials, tokens, private keys, or passwords in this READ
 
 SAST and DAST results must be retained in DefectDojo even when the corresponding Security Gate fails.
 
-## 10. Security Gate Policy
+## 11. Security Gate Policy
 
 The pipeline must apply the security threshold defined for the lab:
 
@@ -138,7 +158,7 @@ The SAST Security Gate must prevent the image build and registry publishing stag
 
 The applicable vulnerability threshold for the Trivy Security Gate must follow the lab security policy. The Trivy scan report must remain available as a CI/CD artifact, including when the gate fails.
 
-## 11. Network Connectivity
+## 12. Network Connectivity
 
 The environment must allow the required communication between:
 
@@ -151,7 +171,7 @@ The environment must allow the required communication between:
 - Application workloads and the database, n8n, and other required integration endpoints.
 - Kubernetes Runner and DefectDojo API when DAST results are imported from that runner.
 
-## 12. Expected Pipeline Scope
+## 13. Expected Pipeline Scope
 
 The deployment workflow is expected to cover the following capabilities:
 
