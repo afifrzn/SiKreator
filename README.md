@@ -107,9 +107,7 @@ The following are configuration categories. Variable names should match the name
 | `DEFECTDOJO_URL` | DefectDojo instance URL | Visible |
 | `DEFECTDOJO_TOKEN` | DefectDojo API authentication token | Masked and protected |
 | `DEFECTDOJO_PRODUCT_ID` | ID of the designated DefectDojo Asset | Visible |
-| Kubernetes access credential | Kubeconfig or deployment ServiceAccount credential, if required by the runner design | File-type, masked, and protected where supported |
-| Application secrets | Database password, session secret, API keys, and integration credentials | Masked and protected |
-| Application configuration | Non-sensitive runtime settings and service endpoints | Visible where appropriate |
+
 
 Do not place actual credentials, tokens, private keys, or passwords in this README or in the source repository.
 
